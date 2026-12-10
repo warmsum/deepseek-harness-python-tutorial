@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mini-harness"
-version = "0.3.0"
-description = "用 Python 从零理解 DeepSeek Harness 的 Headless 架构"
+version = "0.4.0"
+description = "用 Python 从零构建 DeepSeek Harness 的核心机制"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
@@ -19,7 +19,7 @@ dependencies = [
 mini-harness = "mini_harness.__main__:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["chapters/17-headless-capstone/src/mini_harness"]
+packages = ["chapters/16-headless-capstone/src/mini_harness"]
 
 [tool.hatch.build.targets.sdist]
 exclude = [

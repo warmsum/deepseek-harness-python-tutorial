@@ -70,7 +70,7 @@ class DeepSeekClient:
     """基于 httpx 与 httpx-sse 的 DeepSeek OpenAI 兼容客户端。"""
 
     BASE_URL = "https://api.deepseek.com"
-    MODEL = "deepseek-v4-flash"
+    MODEL = "deepseek-flash"
 
     def __init__(self, api_key: str | None = None) -> None:
         self.api_key = api_key or load_api_key()
@@ -128,7 +128,10 @@ class DeepSeekClient:
                         completed = True
                         break  # DeepSeek 用这一行表示响应正常结束
                     payload = json.loads(event.data)
-                    delta = payload["choices"][0].get("delta", {})
+                    choices = payload.get("choices") or []
+                    if not choices:
+                        continue
+                    delta = choices[0].get("delta", {})
                     piece = delta.get("content")
                     if piece:
                         yield piece  # 把这一小段文字交给调用方

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTERS = ROOT / "chapters"
-EXPECTED_CHAPTERS = 17
+EXPECTED_CHAPTERS = 16
 
 
 def discover() -> tuple[Path, ...]:
@@ -26,7 +26,7 @@ def discover() -> tuple[Path, ...]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="维护用：顺序运行全部章节示例，遇到非零退出码时停止。"
+        description="维护用：顺序运行全部 16 个章节示例，遇到非零退出码时停止。"
     )
     parser.parse_args()
     demos = discover()

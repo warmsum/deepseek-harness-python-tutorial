@@ -1,14 +1,14 @@
 # Third-Party Notices
 
-mini-harness is an independent educational reimplementation. Architectural claims and adapted small
-patterns are traced to the following MIT-licensed projects. The teaching prose and Python code in this
-repository are original unless a file states otherwise.
+mini-harness is an independent educational reimplementation. Architectural patterns and protocol
+semantics reference the following open-source projects. All teaching prose and Python code in this
+repository are original.
 
 ## DeepSeek Harness
 
 Copyright (c) 2026 DeepSeek
 
-Pinned source: <https://github.com/deepseek-ai/deepseek-harness/tree/b2e3b2a0125854567a4a5fcba75782e42fe84901>
+Pinned source: <https://github.com/deepseek-ai/deepseek-harness/tree/da0d9842537f4ce472691d53ad9467eaa5a0b0a8>
 
 MIT License
 
@@ -49,3 +49,9 @@ LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE A
 NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
 WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Patch Format Reference (OpenAI Codex)
+
+The `apply_patch` patch grammar taught in Chapter 08 and Chapter 16 follows the Codex-style patch
+format adopted by DeepSeek Harness (`packages/fs/fs-patch`, referencing OpenAI Codex under Apache-2.0).
+The Python parser and matcher in this repository are written from scratch for teaching.

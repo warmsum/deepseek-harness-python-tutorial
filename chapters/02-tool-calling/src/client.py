@@ -91,7 +91,7 @@ class Tool:
 
 class DeepSeekClient:
     BASE_URL = "https://api.deepseek.com"
-    MODEL = "deepseek-v4-flash"
+    MODEL = "deepseek-flash"
 
     def __init__(self, api_key: str | None = None) -> None:
         self.api_key = api_key or load_api_key()
@@ -193,7 +193,10 @@ class DeepSeekClient:
                         completed = True
                         break
                     payload = json.loads(event.data)
-                    delta = payload["choices"][0].get("delta", {})
+                    choices = payload.get("choices") or []
+                    if not choices:
+                        continue
+                    delta = choices[0].get("delta", {})
                     piece = delta.get("content")
                     if piece:
                         yield piece
